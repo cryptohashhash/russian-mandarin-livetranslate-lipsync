@@ -76,12 +76,12 @@ async fn main() {
         .allow_headers(vec!["content-type"])
         .allow_methods(vec!["POST", "GET"]);
 
-    let static_files = warp::fs::dir("../frontend");
+    let static_files = warp::fs::dir("frontend");
     
     // Serve frontend at root
     let root = warp::get()
         .and(warp::path::end())
-        .and(warp::fs::file("../frontend/index.html"));
+        .and(warp::fs::file("frontend/index.html"));
 
     let routes = ws_route
         .or(translate_route)
