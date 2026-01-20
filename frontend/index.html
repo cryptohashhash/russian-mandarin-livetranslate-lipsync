@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live AI Translator</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Live AI Translator &lt;Ru &rarr; Zh&gt;</h1>
+
+        <div class="controls">
+            <label for="role">Role:</label>
+            <select id="role">
+                <option value="streamer">Streamer</option>
+                <option value="viewer">Viewer</option>
+            </select>
+
+            <label for="roomId">Room ID:</label>
+            <input type="text" id="roomId" value="test-room">
+
+            <button id="startBtn">Start</button>
+            <button id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <div class="video-grid">
+            <div class="video-wrapper">
+                <h3>Local / Original</h3>
+                <video id="localVideo" autoplay muted playsinline></video>
+            </div>
+            <div class="video-wrapper">
+                <h3>Remote / Translated</h3>
+                <video id="remoteVideo" autoplay playsinline></video>
+            </div>
+        </div>
+
+        <div class="logs">
+            <h3>Logs</h3>
+            <div id="logContent"></div>
+        </div>
+    </div>
+    <script src="app.js?v=5"></script>
+</body>
+
+</html>
